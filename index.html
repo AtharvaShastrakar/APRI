@@ -218,11 +218,13 @@ html[dir=rtl] .ehs-prog i em{transform-origin:right}
 .zt.in h2 em{transform:none;opacity:1;animation:zglow 2.6s ease-in-out 2.2s infinite}
 @keyframes zglow{0%,100%{text-shadow:0 0 0 rgba(239,120,27,0)}50%{text-shadow:0 0 34px rgba(239,120,27,.65)}}
 .zt .kick i{transform:scaleX(0);transform-origin:right;transition:transform .9s var(--ease) .3s}.zt.in .kick i{transform:none}
-.zh-photo{background:#0a0d10;padding:140px 0}
+.zh-photo{background:#0a0d10;padding:130px 0;text-align:start}
 .zh-photo .bg{position:absolute;inset:0;overflow:hidden}
-.zh-photo .bg img{width:100%;height:100%;object-fit:cover;object-position:62% center;opacity:.55;transform:scale(1.12);transition:transform 6s ease-out}
+.zh-photo .bg img{width:100%;height:100%;object-fit:cover;object-position:65% center;opacity:1;transform:scale(1.12);transition:transform 6s ease-out}
 .zh-photo:has(.zt.in) .bg img{transform:scale(1)}
-.zh-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,13,16,.55),rgba(10,13,16,.8) 80%);pointer-events:none}
+.zh-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,13,16,.95) 0%,rgba(10,13,16,.82) 35%,rgba(10,13,16,.15) 68%,rgba(10,13,16,0) 100%);pointer-events:none}html[dir=rtl] .zh-photo::after{background:linear-gradient(270deg,rgba(10,13,16,.95) 0%,rgba(10,13,16,.82) 35%,rgba(10,13,16,.15) 68%,rgba(10,13,16,0) 100%)}
+.zh-photo .zt>*{max-width:600px}.zh-photo .zt .kick{justify-content:flex-start!important}.zh-photo h2{margin:18px 0 20px;max-width:none;font-size:clamp(40px,4.6vw,68px)}.zh-photo p{margin:0}.zh.zh-photo .ppe{justify-content:flex-start}
+@media(max-width:700px){.zh-photo::after{background:linear-gradient(180deg,rgba(10,13,16,.55),rgba(10,13,16,.92))}.zh-photo .bg img{object-position:70% center}}
 .zh-photo .w{position:relative;z-index:2}
 .zh-photo p b{color:var(--o)}
 .zh .ppe{justify-content:center}
@@ -230,6 +232,16 @@ html[dir=rtl] .ehs-prog i em{transform-origin:right}
 .zt.in .ppe li{opacity:1;transform:none}
 .zt.in .ppe li:nth-child(1){transition-delay:1.1s}.zt.in .ppe li:nth-child(2){transition-delay:1.2s}.zt.in .ppe li:nth-child(3){transition-delay:1.3s}.zt.in .ppe li:nth-child(4){transition-delay:1.4s}.zt.in .ppe li:nth-child(5){transition-delay:1.5s}
 @media(max-width:600px){.zh-photo{padding:80px 0}}
+.ssteps>div{opacity:0;transform:translateY(110px);transition:opacity .9s var(--ease),transform 1.2s var(--ease),background .4s}
+.ssteps.in>div{opacity:1;transform:none}
+.ssteps>div:nth-child(2){transition-delay:.25s,.25s,0s}.ssteps>div:nth-child(3){transition-delay:.5s,.5s,0s}.ssteps>div:nth-child(4){transition-delay:.75s,.75s,0s}.ssteps>div:nth-child(5){transition-delay:1s,1s,0s}.ssteps>div:nth-child(6){transition-delay:1.25s,1.25s,0s}
+.ssteps>div::before{transition-duration:.8s}
+.ssteps>div:nth-child(1)::before{transition-delay:.3s}.ssteps>div:nth-child(2)::before{transition-delay:.55s}.ssteps>div:nth-child(3)::before{transition-delay:.8s}.ssteps>div:nth-child(4)::before{transition-delay:1.05s}.ssteps>div:nth-child(5)::before{transition-delay:1.3s}.ssteps>div:nth-child(6)::before{transition-delay:1.55s}
+.ssteps .n{display:inline-block;font-size:40px;line-height:1;font-weight:700;transform:scale(.3);opacity:0;transition:transform .8s cubic-bezier(.34,1.56,.64,1),opacity .4s}
+.ssteps.in .n{transform:none;opacity:1}
+.ssteps>div:nth-child(1) .n{transition-delay:.45s}.ssteps>div:nth-child(2) .n{transition-delay:.7s}.ssteps>div:nth-child(3) .n{transition-delay:.95s}.ssteps>div:nth-child(4) .n{transition-delay:1.2s}.ssteps>div:nth-child(5) .n{transition-delay:1.45s}.ssteps>div:nth-child(6) .n{transition-delay:1.7s}
+.ssteps>div:hover{background:linear-gradient(180deg,rgba(239,120,27,.08),transparent 75%)}
+.ssteps>div:hover h4{color:var(--o)}
 .scta{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:48px}
 @media(max-width:900px){.certs{grid-template-columns:1fr 1fr}.sgal{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.certs,.sgal{grid-template-columns:1fr}.zh{padding:70px 0}}
@@ -813,8 +825,7 @@ safety:{nav:'about',html:()=>hero("Health & Safety","Health, safety & certificat
 
  <section class="sec"><div class="w ehs"><div class="rv"><div class="kick" style="color:var(--o)"><i></i>Environmental, Health &amp; Safety Policy</div><div class="h2d" style="margin-top:16px">Our EHS policy</div><p class="sub" style="margin-top:20px">We are committed to high standards of environmental, health and safety performance — for our permanent and temporary employees, contractors, visitors and the communities around our plant and our customers’ sites. We also accept responsibility for anyone else our work may affect.</p><div class="sig"><b>D.K. Singh</b><span>Founder &amp; Managing Director</span></div><div class="ehs-prog" aria-hidden="true"><b class="ehs-n">01</b><span>/ 07</span><i><em></em></i></div></div>
   <ol class="ehsl policy">${EHS.map(([h,p],k)=>`<li><span class="n">0${k+1}</span><div><h4>${h}</h4><p>${p}</p></div></li>`).join('')}</ol></div></section>
- <section class="sec" style="padding-top:0"><div class="w ehs"><div class="rv"><div class="kick" style="color:var(--o)"><i></i>Crew safety</div><div class="h2d" style="margin-top:16px">How we keep crews safe</div><p class="sub" style="margin-top:20px">Six habits on every job, every shift.</p><div class="ehs-prog" aria-hidden="true"><b class="ehs-n">01</b><span>/ 06</span><i><em></em></i></div></div>
-  <ol class="ehsl">${SAFETY_STEPS.map(([h,p],k)=>`<li><span class="n">0${k+1}</span><div><h4>${h}</h4><p>${p}</p></div></li>`).join('')}</ol></div></section>
+ <section class="sec"><div class="w"><div class="rowhead rv"><div><div class="kick" style="color:var(--o)"><i></i>Crew safety</div><div class="h2d" style="margin-top:16px">How we keep crews safe</div></div><p class="sub">Six habits on every job, every shift.</p></div><div class="steps ssteps rv">${SAFETY_STEPS.map(([h,p],k)=>`<div><span class="n">0${k+1}</span><h4>${h}</h4><p>${p}</p></div>`).join('')}</div></div></section>
  <section class="zh zh-photo"><div class="bg"><img src="assets/safety/gunning-at-height.jpg" alt="" loading="lazy"></div><div class="w zt rv"><div class="kick" style="justify-content:center"><i></i>Safety on site</div><h2>Every lining has a person behind it.</h2><p>Gunning castable onto an anchored wall from a scaffold — helmet, respirator, gloves and hi-vis, every time. The job is finished only when the lining is right <b>and</b> the crew walks out safe.</p><ul class="ppe"><li>Helmet</li><li>Respirator</li><li>Gloves</li><li>Hi-vis</li><li>Safe scaffold</li></ul></div></section>
  <section class="sec" style="padding-top:0"><div class="w scta rv"><div><div class="h2d">Planning a shutdown?</div><p class="sub" style="margin-top:14px">Ask for our site safety plan along with your proposal.</p></div><a class="btn o" href="#contact">Make an enquiry ${ARR}</a></div></section>`},
  projects:{nav:'projects',html:()=>hero("Projects","Specialized project execution","Critical furnaces. <em>Tight windows.</em>","On-site inspection, design, supply, installation and emergency repair — planned around your shutdown.")+
