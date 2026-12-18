@@ -732,8 +732,8 @@ html[lang=ta] .hg h4,html[lang=ta] .cg h3,html[lang=ta] .vals3 h3,html[lang=ta] 
 .cbody>*{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .cty.in .cbody>*{opacity:1;transform:none}
 .cty.in .cbody>*:nth-child(2){transition-delay:.08s}.cty.in .cbody>*:nth-child(3){transition-delay:.16s}.cty.in .cbody>*:nth-child(4){transition-delay:.24s}.cty.in .cbody>*:nth-child(5){transition-delay:.32s}.cty.in .cbody>*:nth-child(6){transition-delay:.4s}
-.csub{color:var(--m);font-size:16px}
-.cnum{display:flex;gap:44px;margin:26px 0 28px}
+.csub{color:var(--m);font-size:16px;margin-bottom:28px}
+
 .cnum b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:58px;line-height:1;color:var(--t)}
 .cnum span{font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--m)}
 .cbars{display:flex;flex-direction:column;gap:13px}
@@ -997,7 +997,6 @@ function gpCountries(){const ks=['in','id','vn','tw','ae'];
    :`<div class="cjobs">${GP_JOBS[k].map((j,q)=>`<div class="cjob" style="--i:${q}"><b>${j[0]}</b><span>${j[1]}</span><em>${j[2]}</em></div>`).join('')}</div>`;
   return `<article class="cty rv${ix%2?' alt':''}" id="cty-${k}"><div class="cmap">${gpSil(k)}</div>
    <div class="cbody"><div class="cno">0${ix+1} / 05</div><h3>${m.n}</h3><p class="csub">${m.sub}</p>
-   <div class="cnum"><div><b data-n="${nc}">0</b><span>${nc===1?'Client':'Clients'}</span></div><div><b data-n="${C.length}">0</b><span>${C.length===1?'Industry':'Industries'}</span></div></div>
    <div class="cbars">${bars}</div>${extra}</div></article>`;}).join('');}
 let GPD=null;
 function gpData(){if(GPD)return GPD;const {S,L0,T,W,H,rows}=GP_MAP;const xs=[],ys=[],ty=[],ph=[];
