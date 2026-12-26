@@ -53,7 +53,7 @@
   pieces.forEach(piece => piece.onclick = () => select(+piece.dataset.piece));
   select(0);
   model.onpointermove = e => {
-    if (motion.matches || e.pointerType !== 'mouse') return;
+    if (model.classList.contains('uses-3d') || motion.matches || e.pointerType !== 'mouse') return;
     const box = model.getBoundingClientRect();
     model.style.setProperty('--rx',(0.5-(e.clientY-box.top)/box.height)*16+'deg');
     model.style.setProperty('--ry',((e.clientX-box.left)/box.width-0.5)*22+'deg');
