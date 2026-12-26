@@ -135,8 +135,8 @@ body.drawer-on .drawer{transform:none}
 .htx h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1s var(--ease)}
 .htx.show h1 .ln>span{transform:none}
 .htx.show h1 .ln:nth-child(2)>span{transition-delay:.1s}
-.htx p,.htx .ctas,.htx .kick{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease) .35s,transform .9s var(--ease) .35s}
-.htx.show p,.htx.show .ctas,.htx.show .kick{opacity:1;transform:none}
+.htx p,.htx .kick{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease) .35s,transform .9s var(--ease) .35s}
+.htx.show p,.htx.show .kick{opacity:1;transform:none}
 .htx p{font-size:18px;line-height:1.65;color:var(--lt);max-width:560px;margin-bottom:34px}
 .hctl{position:absolute;right:var(--pad);bottom:40px;display:flex;gap:10px;align-items:center;font-size:12px;letter-spacing:2px;color:#b8c0c8;z-index:3}
 .hctl button{width:40px;height:3px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
@@ -905,7 +905,7 @@ html[lang=ta] .hg h4,html[lang=ta] .cg h3,html[lang=ta] .vals3 h3,html[lang=ta] 
 @media (max-width:640px){.dfp,.dan,.dfit{padding:80px 0}.dst{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}.dan-g{grid-template-columns:repeat(2,minmax(0,1fr))}.dan-p{grid-template-columns:1fr 1fr}.dan-p figure:first-child{grid-column:1/-1}.dan-p figure>div{height:220px}.dfit-g{grid-template-columns:minmax(0,1fr)}.dfit-g>div{padding:28px 22px}.dwhy-g{grid-template-columns:minmax(0,1fr)}.ddon .dc b{font-size:48px}.dl strong{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.dst>div,.dsteps li,.dfit-g li{opacity:1!important;transform:none!important}.dfp-m>div,.dan-p figure>div{clip-path:none!important}.dfp-m img,.dring path{animation:none!important}}
 </style>
-<link rel="stylesheet" href="assets/experience.css">
+<link rel="stylesheet" href="assets/experience.css?v=2">
 </head>
 <body>
 <div class="curtain"><span></span><span></span><span></span><span></span></div>
@@ -952,14 +952,9 @@ html[lang=ta] .hg h4,html[lang=ta] .cg h3,html[lang=ta] .vals3 h3,html[lang=ta] 
     <div class="kick"><i></i>Refractories &amp; Insulation</div>
     <h1>At the heart<br>of the <em>heat</em></h1>
     <p>We design, manufacture and install refractory linings and insulation for high-temperature industries.</p>
-    <div class="ctas"><a class="btn o" href="#industries" data-browse>Our industries <span>→</span></a>
-    <a class="btn outline" href="#projects">Projects <span>↗</span></a></div>
   </div></div></div>
   <div class="w film-bar">
     <button data-scroll="lining"><span aria-hidden="true">↓</span>Discover Adithya Power</button>
-    <div class="transport"><div class="film-track"><i></i></div>
-      <button id="playback" aria-label="Play video"><svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M5 3h3v14H5zm7 0h3v14h-3z"/></svg></button>
-    </div>
   </div>
 </section>
 
@@ -1448,6 +1443,6 @@ function count(el){if(el.dataset.done)return;el.dataset.done=1;const end=+el.dat
 
 paintSuns();route();{let L='en';try{L=localStorage.getItem('ap-lang')||'';}catch(e){}if(!L){const n=(navigator.language||'').toLowerCase();L=n.startsWith('id')||n.startsWith('ms')?'id':n.startsWith('vi')?'vi':n.startsWith('ar')?'ar':n.startsWith('ta')?'ta':'en';}setLang(L,false);}
 </script>
-<script src="assets/experience.js"></script>
+<script src="assets/experience.js?v=2"></script>
 </body>
 </html>

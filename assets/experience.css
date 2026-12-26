@@ -9,20 +9,11 @@ body:not(.leaving) .curtain span{transition-duration:.45s}
 #hero h1{font:600 clamp(70px,min(7.6vw,12vh),116px)/.99 Inter,Arial,sans-serif;letter-spacing:-.066em;text-transform:none;margin:26px 0;animation:rise .95s var(--ease) .15s both}
 #hero em{color:#ff831f}
 #hero p{max-width:510px;color:#eee;font-size:clamp(16px,1.34vw,20px);text-wrap:pretty;line-height:1.6;animation:rise 1s var(--ease) .25s both}
-#hero .ctas{display:flex;gap:16px;flex-wrap:wrap;animation:rise 1s var(--ease) .35s both}
-#hero .btn{padding:0 24px;min-height:54px;gap:22px;font-size:12px}
-#hero .btn span{font:24px Arial;transition:translate .4s}
-#hero .btn:hover span{translate:4px}
-#hero .outline{border:1px solid #ffffff90}
-#hero .outline:after{background:white}
-#hero .outline:hover{color:var(--ink)}
-.film-bar,.film-bar button,.transport{display:flex;align-items:center;gap:16px}
+.film-bar,.film-bar button{display:flex;align-items:center;gap:16px}
 .film-bar{position:relative;width:100%;justify-content:space-between;padding-bottom:36px}
 .film-bar button{font-size:11px;text-transform:uppercase;letter-spacing:.18em;font-weight:600;text-align:start}
-.film-bar span,#playback{display:grid;place-items:center;border:1px solid #ffffff85;width:46px;aspect-ratio:1;flex:none;border-radius:50%;font:23px Arial;transition:background .3s}
-.film-bar button:hover span,#playback:hover{background:var(--o)}
-.film-track{width:130px;background:#ffffff40;height:2px}
-.film-track i{display:block;height:100%;background:var(--o);transform:scaleX(0);transform-origin:left}
+.film-bar span{display:grid;place-items:center;border:1px solid #ffffff85;width:46px;aspect-ratio:1;flex:none;border-radius:50%;font:23px Arial;transition:background .3s}
+.film-bar button:hover span{background:var(--o)}
 @keyframes rise{from{opacity:0;translate:0 32px}}
 #v-home section[id]{scroll-margin-top:84px}
 #v-home .h2o,.ph-hero h1{font-family:Inter,sans-serif;letter-spacing:-.05em;text-transform:none;line-height:1.06;font-weight:600}
@@ -62,10 +53,7 @@ body:not(.leaving) .curtain span{transition-duration:.45s}
  #hero h1{font-size:clamp(47px,12.9vw,78px);margin:20px 0}
  #hero p{font-size:16px;margin-bottom:24px}
  #hero .kick,.film-bar button{font-size:10px;letter-spacing:.12em}
- #hero .btn{padding:0 14px;gap:10px;min-height:48px;font-size:11px;letter-spacing:1px}
- #hero .ctas{gap:10px}
  .film-bar{padding-bottom:22px}
- .film-track{display:none}
  .model{grid-row:1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.model svg{transform:none}}

@@ -1,32 +1,18 @@
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const film = document.querySelector('#heroVid');
-  const control = document.querySelector('#playback');
-  let enabled = !motion.matches;
   let visible = false;
 
   function syncFilm() {
-    if (visible && enabled && !document.hidden) film.play().catch(() => {});
+    if (visible && !motion.matches && !document.hidden) film.play().catch(() => {});
     else film.pause();
   }
-  function updateControl() {
-    control.setAttribute('aria-label', film.paused ? 'Play video' : 'Pause video');
-    control.querySelector('path').setAttribute('d', film.paused
-      ? 'M5 3v14l12-7Z' : 'M5 3h3v14H5zm7 0h3v14h-3z');
-  }
-  control.onclick = () => { enabled = film.paused; syncFilm(); };
-  film.onplay = film.onpause = updateControl;
-  updateControl();
-  const bar = document.querySelector('.film-track i');
-  film.ontimeupdate = () => {
-    bar.style.transform = 'scaleX(' + (film.currentTime / film.duration || 0) + ')';
-  };
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     syncFilm();
   }).observe(film);
   document.addEventListener('visibilitychange', syncFilm);
-  motion.onchange = () => { enabled = !motion.matches; syncFilm(); };
+  motion.onchange = syncFilm;
 
   // Project blocks onto the two diagonals of the isometric grid.
   const model = document.querySelector('.model');
