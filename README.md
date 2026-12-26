@@ -9,7 +9,7 @@ Static site, no build step. Open `index.html` in a browser, or serve the folder:
   `#home` and `#industry-<name>` (e.g. `#industry-cement`).
 - `assets/experience.css` — homepage, footer and transition styles.
 - `assets/experience.js` — background video and the SVG fallback for the lining viewer.
-- `assets/showcase.js` — gallery, globe, certificates and lazy loading of WebGL.
+- `assets/showcase.js` — gallery and lazy loading of WebGL.
 - `assets/equipment.js` — illustrative equipment cutaways. Profiles use scene units, not fabrication dimensions.
 - `assets/vendor/three.min.js` — a local Three.js 0.188.0 bundle with its MIT license in `three.LICENSE`.
 - `assets/` — logo, photos, and `video/hero-pour.mp4` (hero background loop).
@@ -27,17 +27,14 @@ engineer confirm product grades before going live.
 
 ## Homepage features
 
-Update the project images and routes in `slides` in `assets/showcase.js`. The globe shares
-`GP_MAP`, `GP_PINS`, `GP_META` and `GP_JOBS` with the Global Presence page.
-The certificate links use `CERTS` in `index.html`.
+Update the project images and routes in `slides` in `assets/showcase.js`.
+The Health & Safety certificate links use `CERTS` in `index.html`.
+The Global Presence page uses `assets/globe.js` and `GP_PINS` for the WebGL network.
+Its coastline data comes from Natural Earth via world-atlas (see `assets/vendor/world-atlas.LICENSE`).
+To rebuild the optional vendor assets with Node, run these commands in the repository:
 
-The site ships with the WebGL library already built. To recreate just that bundle, install
-`three@0.188.0` and `esbuild@0.28.2` in a scratch directory. Use this entry file there as
-`engine.js`:
-
-```js
-export {WebGLRenderer,Scene,PerspectiveCamera,Group,Mesh,MeshStandardMaterial,MeshBasicMaterial,AmbientLight,DirectionalLight,HemisphereLight,LatheGeometry,CylinderGeometry,TorusGeometry,BoxGeometry,Vector2,Vector3,Raycaster,DoubleSide,CanvasTexture,RepeatWrapping,SRGBColorSpace,TubeGeometry,CatmullRomCurve3,Color} from "three"
+```sh
+scratch=$(mktemp -d)
+npm install --prefix "$scratch" three@0.188.0 esbuild@0.28.2 world-atlas@2.0.2 topojson-client@3.1.0
+NODE_PATH="$scratch/node_modules" node tools/build-globe.cjs
 ```
-
-Run `npx esbuild engine.js --bundle --global-name=FurnaceEngine --minify --outfile=three.min.js`
-in that directory, then copy the output and the Three.js license to `assets/vendor/`.
