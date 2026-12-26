@@ -25,8 +25,8 @@ body:not(.leaving) .curtain span{transition-duration:.45s}
 .film-track i{display:block;height:100%;background:var(--o);transform:scaleX(0);transform-origin:left}
 @keyframes rise{from{opacity:0;translate:0 32px}}
 #v-home section[id]{scroll-margin-top:84px}
-#v-home :is(.h2o,.statement),.ph-hero h1{font-family:Inter,sans-serif;letter-spacing:-.05em;text-transform:none;line-height:1.06;font-weight:600}
-#v-home :is(.h2o,.statement){font-size:clamp(36px,4vw,60px);color:var(--ink)}
+#v-home .h2o,.ph-hero h1{font-family:Inter,sans-serif;letter-spacing:-.05em;text-transform:none;line-height:1.06;font-weight:600}
+#v-home .h2o{font-size:clamp(36px,4vw,60px);color:var(--ink)}
 #lining h2{margin:22px 0 30px}
 #lining .kick,#v-home .lnk,#v-home .tg{color:#ac4800}
 .layers button{width:100%;display:flex;gap:20px;padding:18px 0;border-top:1px solid var(--line);align-items:center;font-weight:600;text-align:start;font-size:19px}
@@ -39,14 +39,6 @@ body:not(.leaving) .curtain span{transition-duration:.45s}
 .model svg{display:block;width:100%;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s ease-out}
 .piece{cursor:pointer}
 .piece.active{translate:0 -14px;opacity:1}
-.directory{margin-top:56px;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 64px}
-.directory h4{font-weight:600;letter-spacing:-.035em;font-size:25px}
-.directory .lc li a{font-size:17px}
-.directory .ind-sub{display:block;font-size:14px;line-height:1.5;color:var(--m);margin-top:5px}
-.directory .lc:last-child{grid-column:1/-1}
-.directory .lc:last-child ul{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
-#v-home .svcstrip{background:var(--ink)}
-#v-home .svcstrip a:hover{background:#303b44}
 #v-home .arrows button{border-radius:50%}
 #v-home .card{border:none;background:#f5f4f1}
 #v-home .card h3{letter-spacing:-.025em}
@@ -74,7 +66,6 @@ body:not(.leaving) .curtain span{transition-duration:.45s}
  #hero .ctas{gap:10px}
  .film-bar{padding-bottom:22px}
  .film-track{display:none}
- .directory,.directory .lc:last-child ul{grid-template-columns:1fr}
  .model{grid-row:1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.model svg{transform:none}}
